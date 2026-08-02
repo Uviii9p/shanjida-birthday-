@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday ✨💖</title>
+    <meta name="description" content="A magical birthday surprise for the most amazing person">
+    <meta name="theme-color" content="#1a0a2e">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- THREE.JS CANVAS (Background Layer)         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- EFFECTS CANVAS (Foreground Overlay)         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <canvas id="effects-canvas"></canvas>
+
+    <!-- Cursor Glow -->
+    <div id="cursor-glow"></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- LOADING SCREEN                              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="loading-screen">
+        <div class="loader-heart-wrap">
+            <div class="loader-heart">&#x2665;</div>
+            <div class="loader-heart-glow"></div>
+            <div class="loader-particles"></div>
+        </div>
+        <p class="loader-text">Preparing something magical...</p>
+        <div class="loader-progress">
+            <div class="loader-progress-bar" id="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- LANDING SECTION                             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="landing" class="fullscreen hidden">
+        <!-- Heartbeat element -->
+        <div class="landing-heart-container" id="landing-heart-container">
+            <div class="landing-heart" id="landing-heart">&#x2665;</div>
+            <div class="landing-heart-pulse"></div>
+            <div class="landing-heart-glow"></div>
+        </div>
+
+        <!-- Hero content -->
+        <div class="hero-content" id="hero-content">
+            <h1 class="hero-title" id="hero-title">
+                <span class="hero-emoji">🎉</span>
+                <span class="hero-text" id="hero-text"></span>
+                <span class="hero-emoji">💖</span>
+            </h1>
+            <p class="hero-subtitle" id="hero-subtitle"></p>
+        </div>
+
+        <!-- Begin button -->
+        <div class="landing-cta" id="landing-cta">
+            <button id="begin-btn" class="glass-btn pulse-btn">
+                <span class="btn-sparkle">✨</span>
+                <span>Begin the Magic</span>
+                <span class="btn-sparkle">✨</span>
+            </button>
+        </div>
+
+        <!-- Butterfly container -->
+        <div id="butterfly-container"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SLIDES CONTAINER                            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="slides-container" class="hidden">
+        <!-- Progress Bar -->
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+            <div id="progress-glow"></div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button id="nav-prev" class="nav-btn glass-btn" aria-label="Previous slide">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="nav-next" class="nav-btn glass-btn" aria-label="Next slide">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <!-- ═══ SLIDE 1: BIRTHDAY CAKE ═══ -->
+        <section class="slide" id="slide-cake" data-slide="0">
+            <div class="slide-inner">
+                <h2 class="slide-title">Make a Wish! <span class="title-emoji">🎂</span></h2>
+                <div class="cake-scene">
+                    <div class="cake-container">
+                        <div class="cake">
+                            <!-- Candles -->
+                            <div class="candles-row">
+                                <div class="candle" data-candle="0"><div class="flame"><div class="flame-core"></div></div><div class="candle-body"></div></div>
+                                <div class="candle" data-candle="1"><div class="flame"><div class="flame-core"></div></div><div class="candle-body"></div></div>
+                                <div class="candle" data-candle="2"><div class="flame"><div class="flame-core"></div></div><div class="candle-body"></div></div>
+                                <div class="candle" data-candle="3"><div class="flame"><div class="flame-core"></div></div><div class="candle-body"></div></div>
+                                <div class="candle" data-candle="4"><div class="flame"><div class="flame-core"></div></div><div class="candle-body"></div></div>
+                            </div>
+                            <!-- Cake layers -->
+                            <div class="cake-top">
+                                <div class="cake-drip"></div>
+                                <div class="cake-decoration">✨ Happy Birthday ✨</div>
+                            </div>
+                            <div class="cake-middle">
+                                <div class="cake-drip"></div>
+                                <div class="cake-stripe"></div>
+                            </div>
+                            <div class="cake-bottom">
+                                <div class="cake-drip"></div>
+                                <div class="cake-dots"></div>
+                            </div>
+                            <div class="cake-plate"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="slide-hint glass-pill" id="cake-hint">🕯️ Tap each candle to blow it out!</p>
+            </div>
+        </section>
+
+        <!-- ═══ SLIDE 2: FRIENDSHIP TIMELINE ═══ -->
+        <section class="slide" id="slide-timeline" data-slide="1">
+            <div class="slide-inner">
+                <h2 class="slide-title cursive-title">Our Beautiful Friendship</h2>
+                <div class="timeline-scroll">
+                    <div class="timeline">
+                        <div class="timeline-line-track"><div class="timeline-line-fill"></div></div>
+                        <div class="timeline-item" data-index="0">
+                            <div class="timeline-dot"><span>✨</span></div>
+                            <div class="timeline-card glass-card">
+                                <h3>First Conversation</h3>
+                                <p>Where it all began... a simple hello that changed everything.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-index="1">
+                            <div class="timeline-dot"><span>😂</span></div>
+                            <div class="timeline-card glass-card">
+                                <h3>Endless Laughs</h3>
+                                <p>The jokes that never stop, the laughter that heals everything.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-index="2">
+                            <div class="timeline-dot"><span>🌟</span></div>
+                            <div class="timeline-card glass-card">
+                                <h3>Every Crazy Moment</h3>
+                                <p>All those adventures and spontaneous plans we made together.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-index="3">
+                            <div class="timeline-dot"><span>💕</span></div>
+                            <div class="timeline-card glass-card">
+                                <h3>Always Together</h3>
+                                <p>Through thick and thin, always by each other's side.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-index="4">
+                            <div class="timeline-dot"><span>🙏</span></div>
+                            <div class="timeline-card glass-card">
+                                <h3>Thank You For Staying</h3>
+                                <p>For being the one who never gave up on our friendship.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SLIDE 3: BIRTHDAY LETTER ═══ -->
+        <section class="slide" id="slide-letter" data-slide="2">
+            <div class="slide-inner">
+                <h2 class="slide-title cursive-title">A Letter For You <span class="title-emoji">💌</span></h2>
+                <div class="letter-scene">
+                    <!-- Envelope -->
+                    <div class="envelope" id="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-body"><span class="envelope-icon">💌</span></div>
+                    </div>
+                    <!-- Letter paper -->
+                    <div class="letter-paper" id="letter-paper">
+                        <div class="letter-golden-border"></div>
+                        <div class="letter-body">
+                            <p class="letter-greeting cursive-text">Dear Shanjida,</p>
+                            <p class="letter-line">On your special day, I want you to know how incredibly grateful I am to have you in my life.</p>
+                            <p class="letter-line">You are the kind of person who lights up every room, whose laughter is the most beautiful melody, and whose heart is made of pure gold.</p>
+                            <p class="letter-line">Thank you for being my person — the one I can call at 3 AM, the one who understands my silence, and the one who celebrates my smallest wins.</p>
+                            <p class="letter-line">You deserve all the happiness in the world, and I pray that this new year of your life brings you everything your heart desires.</p>
+                            <p class="letter-sign cursive-text">With all my love,<br>Sujal 💖</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="slide-hint glass-pill" id="letter-hint">💌 Tap the envelope to open</p>
+            </div>
+        </section>
+
+        <!-- ═══ SLIDE 4: REASONS ═══ -->
+        <section class="slide" id="slide-reasons" data-slide="3">
+            <div class="slide-inner">
+                <h2 class="slide-title cursive-title">Why You're Amazing <span class="title-emoji">✨</span></h2>
+                <div class="reasons-grid">
+                    <div class="flip-card" data-reason="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-front glass-card"><span class="flip-emoji">❤️</span><h3>Kind</h3></div>
+                            <div class="flip-back glass-card"><p>Your kindness makes the world a better place</p></div>
+                        </div>
+                    </div>
+                    <div class="flip-card" data-reason="1">
+                        <div class="flip-card-inner">
+                            <div class="flip-front glass-card"><span class="flip-emoji">🌸</span><h3>Caring</h3></div>
+                            <div class="flip-back glass-card"><p>You always know how to make people feel special</p></div>
+                        </div>
+                    </div>
+                    <div class="flip-card" data-reason="2">
+                        <div class="flip-card-inner">
+                            <div class="flip-front glass-card"><span class="flip-emoji">✨</span><h3>Beautiful Soul</h3></div>
+                            <div class="flip-back glass-card"><p>Your inner beauty shines brighter than any star</p></div>
+                        </div>
+                    </div>
+                    <div class="flip-card" data-reason="3">
+                        <div class="flip-card-inner">
+                            <div class="flip-front glass-card"><span class="flip-emoji">😊</span><h3>Cute Smile</h3></div>
+                            <div class="flip-back glass-card"><p>That smile can literally brighten anyone's day</p></div>
+                        </div>
+                    </div>
+                    <div class="flip-card" data-reason="4">
+                        <div class="flip-card-inner">
+                            <div class="flip-front glass-card"><span class="flip-emoji">💖</span><h3>Best Friend</h3></div>
+                            <div class="flip-back glass-card"><p>The best friend anyone could ever wish for</p></div>
+                        </div>
+                    </div>
+                    <div class="flip-card" data-reason="5">
+                        <div class="flip-card-inner">
+                            <div class="flip-front glass-card"><span class="flip-emoji">🌎</span><h3>One of a Kind</h3></div>
+                            <div class="flip-back glass-card"><p>There is absolutely no one else like you</p></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="slide-hint glass-pill">✨ Tap a card to reveal the message</p>
+            </div>
+        </section>
+
+        <!-- ═══ SLIDE 5: BIRTHDAY WISHES ═══ -->
+        <section class="slide" id="slide-wishes" data-slide="4">
+            <div class="slide-inner">
+                <h2 class="slide-title cursive-title">Birthday Wishes <span class="title-emoji">🌟</span></h2>
+                <div class="wishes-list">
+                    <p class="wish-line cursive-text" data-wish="0">May your days be filled with sunshine ☀️</p>
+                    <p class="wish-line cursive-text" data-wish="1">May your heart always be full of joy 💕</p>
+                    <p class="wish-line cursive-text" data-wish="2">May every dream you have come true ✨</p>
+                    <p class="wish-line cursive-text" data-wish="3">May life give you everything you deserve 🌈</p>
+                    <p class="wish-line cursive-text" data-wish="4">May your smile never fade 😊</p>
+                    <p class="wish-line cursive-text" data-wish="5">And may you always know how loved you are 💖</p>
+                </div>
+            </div>
+            <canvas id="fireflies-canvas"></canvas>
+        </section>
+
+        <!-- ═══ SLIDE 6: FINAL CELEBRATION ═══ -->
+        <section class="slide" id="slide-final" data-slide="5">
+            <div class="slide-inner">
+                <div class="final-heart-wrap" id="final-heart-wrap">
+                    <div class="final-heart-glow"></div>
+                    <div class="final-heart" id="final-heart">
+                        <span class="final-heart-text">Happy<br>Birthday<br>Shanjida ❤️</span>
+                    </div>
+                </div>
+                <p class="final-message" id="final-message">
+                    ✨ Happy Birthday & Best Wishes, Shanjida! ✨<br>
+                    Thank you for being such an amazing part of my life.<br>
+                    May your smile always stay this bright and beautiful.<br><br>
+                    <span class="cursive-text" style="font-size: 1.6rem; color: var(--gold-light); display: block; margin-top: 0.5rem;">— With all my love, Sujal 💖</span>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FLOATING CONTROLS                           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="controls" class="hidden">
+        <button id="music-toggle" class="ctrl-btn glass-btn" title="Toggle Music" aria-label="Toggle music">
+            <span class="ctrl-icon" id="music-icon">🎵</span>
+        </button>
+        <button id="fullscreen-toggle" class="ctrl-btn glass-btn" title="Toggle Fullscreen" aria-label="Toggle fullscreen">
+            <span class="ctrl-icon">⛶</span>
+        </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SCRIPTS                                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- App Modules (load order matters) -->
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/landing.js"></script>
+    <script src="js/slides.js"></script>
+    <script src="js/slide-cake.js"></script>
+    <script src="js/slide-timeline.js"></script>
+    <script src="js/slide-letter.js"></script>
+    <script src="js/slide-reasons.js"></script>
+    <script src="js/slide-wishes.js"></script>
+    <script src="js/slide-final.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
